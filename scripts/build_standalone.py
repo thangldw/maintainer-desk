@@ -13,7 +13,7 @@ SOURCE = ROOT / "scripts/install_kit.py"
 DIST = ROOT / "dist"
 OUTPUT = DIST / "maintainer-defense-kit.py"
 AUDITOR_OUTPUT = DIST / "maintainer-defense.py"
-PACKAGE_MODULE = ROOT / "generated/maintainer_defense_kit.py"
+PACKAGE_MODULE = ROOT / "generated/maintainer_desk.py"
 SENTINEL = "EMBEDDED_FILES: dict[str, str] = {}"
 
 

@@ -4,8 +4,8 @@ build-backend = "build_backend"
 backend-path = ["."]
 
 [project]
-name = "maintainer-defense-kit"
-version = "1.4.1"
+name = "maintainer-desk"
+version = "1.4.2"
 description = "Offline auditor and reversible defense kit for repository governance and GitHub Actions risk"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,15 +28,16 @@ classifiers = [
 ]
 
 [project.scripts]
-maintainer-defense = "maintainer_defense_kit:main"
-maintainer-defense-kit = "maintainer_defense_kit:main"
+maintainer-desk = "maintainer_desk:main"
+maintainer-defense = "maintainer_desk:main"
+maintainer-defense-kit = "maintainer_desk:main"
 
 [project.urls]
 Homepage = "https://github.com/thangldw/maintainer-desk"
-Documentation = "https://github.com/thangldw/maintainer-desk/blob/v1.4.1/docs/AUDITOR.md"
+Documentation = "https://github.com/thangldw/maintainer-desk/blob/v1.4.2/docs/AUDITOR.md"
 Issues = "https://github.com/thangldw/maintainer-desk/issues"
 Source = "https://github.com/thangldw/maintainer-desk"
 
 [tool.setuptools]
-py-modules = ["maintainer_defense_kit"]
+py-modules = ["maintainer_desk"]
 package-dir = {"" = "generated"}

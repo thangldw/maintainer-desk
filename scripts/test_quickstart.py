@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "1.4.1"
+EXPECTED_VERSION = "1.4.2"
 READMES = ("README.md",)
 INSTALL_PAGES = READMES + (
     "docs/GETTING_STARTED.md",
@@ -29,7 +29,7 @@ SOURCE_QUICKSTART = re.compile(
 
 class QuickstartTests(unittest.TestCase):
     def test_public_install_paths_are_pinned_to_release_version(self) -> None:
-        expected_pipx = f"pipx install maintainer-defense-kit=={EXPECTED_VERSION}"
+        expected_pipx = f"pipx install maintainer-desk=={EXPECTED_VERSION}"
         expected_release = f"/releases/download/v{EXPECTED_VERSION}/maintainer-defense-kit.py"
         for filename in INSTALL_PAGES:
             with self.subTest(page=filename):

@@ -36,6 +36,7 @@ standalone:
 
 package: standalone
 	$(PYPROJECT_BUILD)
+	$(PYPROJECT_BUILD) --outdir dist compat/maintainer-defense-kit
 	python3 scripts/build_plugin_bundle.py
 
 distribution-test:

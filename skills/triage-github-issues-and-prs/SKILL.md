@@ -51,7 +51,7 @@ Write in the maintainer's language, using plain group names. Start with the coun
 - **Each item:** linked number, group, one-sentence reason with evidence, and the next step.
 - **Private security items:** number and link only. Do not repeat the title or details, and note that the text is already public if the repository is public.
 - **Draft replies:** offer one for `needs-information` and `possible-duplicate`, based on [references/replies.md](references/replies.md). Label it as a draft.
-- **Coverage:** say when an export limit was reached, a body was truncated, or the facts script did not run.
+- **Coverage:** say when an export limit was reached, a body was truncated, or the facts script did not run, including when items were pasted.
 
 Example:
 

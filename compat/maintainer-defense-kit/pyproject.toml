@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maintainer-defense-kit"
+version = "1.4.2"
+description = "Renamed to maintainer-desk; this package installs it"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["maintainer-desk>=1.4.2"]
+classifiers = ["Development Status :: 7 - Inactive"]
+
+[project.readme]
+content-type = "text/markdown"
+text = """
+# maintainer-defense-kit is now maintainer-desk
+
+Install [`maintainer-desk`](https://pypi.org/project/maintainer-desk/) instead:
+
+    pipx uninstall maintainer-defense-kit
+    pipx install maintainer-desk
+
+With pip, removing this package also removes the shared `maintainer-defense` command, so reinstall afterwards:
+
+    python -m pip uninstall maintainer-defense-kit
+    python -m pip install --force-reinstall maintainer-desk
+
+This package only installs `maintainer-desk` and keeps the `maintainer-defense` command and the `maintainer_defense_kit` import working. New versions are published under the new name.
+"""
+
+# The commands repeat those of maintainer-desk: pipx exposes only the commands of
+# the package it was asked for, and pip deletes the old ones during an upgrade.
+[project.scripts]
+maintainer-defense = "maintainer_desk:main"
+maintainer-defense-kit = "maintainer_desk:main"
+
+[project.urls]
+Homepage = "https://github.com/thangldw/maintainer-desk"
+Replacement = "https://pypi.org/project/maintainer-desk/"
+
+[tool.setuptools]
+py-modules = ["maintainer_defense_kit"]
