@@ -1,6 +1,6 @@
 # Support
 
-Use the canonical [GitHub issue tracker](https://github.com/thangldw/awesome-maintainer-defense/issues) for bugs, false positives, installation problems, feature proposals, and documentation corrections. Include the product version, operating system, Python version, exact command, sanitized output, and a minimal reproducer when applicable.
+Use the canonical [GitHub issue tracker](https://github.com/thangldw/maintainer-desk/issues) for bugs, false positives, installation problems, feature proposals, and documentation corrections. Include the product version, operating system, Python version, exact command, sanitized output, and a minimal reproducer when applicable.
 
 Use the dedicated issue forms when available. Do not publish secrets, private repository material, personal data, or details of an unpatched vulnerability. Report security issues through [Security](SECURITY.md).
 

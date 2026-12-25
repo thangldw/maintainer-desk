@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 BUNDLE_NAME = f"awesome-maintainer-defense-openai-skills-v{VERSION}.zip"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 RELEASE_FILES = (
@@ -32,8 +32,7 @@ def source_entries() -> dict[str, Path]:
         "SUPPORT.md": ROOT / "SUPPORT.md",
         "TERMS.md": ROOT / "TERMS.md",
     }
-    skill_root = ROOT / "skills/audit-repository-workflows"
-    for path in skill_root.rglob("*"):
+    for path in (ROOT / "skills").rglob("*"):
         if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
             continue
         relative = path.relative_to(ROOT).as_posix()

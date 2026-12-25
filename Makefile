@@ -1,4 +1,4 @@
-.PHONY: audit audit-evaluate audit-test distribution-test documentation-test kit-test links metadata package pilot-test pilot-verify pins quickstart-test render standalone test validate
+.PHONY: audit audit-evaluate audit-test distribution-test documentation-test kit-test links metadata package pilot-test pilot-verify pins quickstart-test render standalone test triage-test validate
 
 PYPROJECT_BUILD ?= python3 -m build
 
@@ -26,7 +26,10 @@ pilot-test:
 pilot-verify:
 	python3 scripts/verify_pilot_evidence.py
 
-test: documentation-test audit-test kit-test quickstart-test pilot-test
+triage-test:
+	python3 scripts/test_triage.py
+
+test: documentation-test audit-test kit-test quickstart-test pilot-test triage-test
 
 standalone:
 	python3 scripts/build_standalone.py

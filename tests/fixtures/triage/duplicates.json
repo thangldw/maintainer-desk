@@ -1,0 +1,17 @@
+{
+  "note": "Hand-written pairs used to choose the similarity threshold. Not field evidence.",
+  "pairs": [
+    {"same": true, "a": ["Crash when config file is empty", "The CLI crashes with KeyError if config.yml is empty."], "b": ["[Bug]: CLI crashes on empty config file", "Running with an empty config.yml gives a KeyError crash."]},
+    {"same": true, "a": ["Dark mode toggle does not persist after reload", "I enable dark mode, reload the page, and it is light again."], "b": ["Dark mode setting lost on page reload", "After reload the dark mode toggle goes back to light."]},
+    {"same": true, "a": ["Upload fails for files larger than 2GB", "Uploading a 3GB file returns HTTP 413."], "b": ["Large file upload fails over 2GB", "HTTP 413 when uploading files above 2GB."]},
+    {"same": true, "a": ["Ứng dụng bị treo khi mở file cấu hình trống", "Mở file cấu hình trống thì ứng dụng bị treo."], "b": ["Bị treo khi file cấu hình trống", "Ứng dụng treo ngay khi đọc file cấu hình trống."]},
+    {"same": true, "a": ["空の設定ファイルを開くとクラッシュする", "設定ファイルが空の場合、起動時にクラッシュします。"], "b": ["設定ファイルが空だとクラッシュする", "空の設定ファイルで起動するとクラッシュします。"]},
+    {"same": true, "a": ["Installer hangs on Windows 11 ARM", "Setup hangs at 90 percent on ARM64 Windows."], "b": ["Setup installer hangs on ARM Windows", "On Windows 11 ARM64 the installer hangs at 90 percent."]},
+    {"same": false, "a": ["Crash when config file is empty", "The CLI crashes with KeyError if config.yml is empty."], "b": ["Crash when exporting a report to PDF", "The export command crashes with a TypeError in the PDF writer."]},
+    {"same": false, "a": ["Add dark mode to the settings page", "The settings page has no dark mode."], "b": ["Add keyboard shortcuts to the editor page", "The editor page has no shortcuts for bold or italic."]},
+    {"same": false, "a": ["Upload fails for files larger than 2GB", "Uploading a 3GB file returns HTTP 413."], "b": ["Download fails behind a corporate proxy", "The proxy variable is ignored, so requests time out."]},
+    {"same": false, "a": ["Ứng dụng bị treo khi mở file cấu hình trống", "Mở file cấu hình trống thì ứng dụng bị treo."], "b": ["Ứng dụng không gửi email thông báo", "Tôi không nhận được email sau khi đăng ký."]},
+    {"same": false, "a": ["空の設定ファイルを開くとクラッシュする", "設定ファイルが空の場合、起動時にクラッシュします。"], "b": ["検索結果の並び順を変更したい", "日付順で並べ替える機能を追加してください。"]},
+    {"same": false, "a": ["Installer hangs on Windows 11 ARM", "Setup hangs at 90 percent on ARM64 Windows."], "b": ["Support Windows 11 snap layouts", "The window does not show snap layouts when hovering maximize."]}
+  ]
+}

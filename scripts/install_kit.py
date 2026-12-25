@@ -24,10 +24,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT_VERSION = "1.3.0"
-AUDITOR_VERSION = "1.3.0"
+KIT_VERSION = "1.4.0"
+AUDITOR_VERSION = "1.4.0"
 RULE_HELP_BASE = (
-    "https://github.com/thangldw/awesome-maintainer-defense/"
+    "https://github.com/thangldw/maintainer-desk/"
     f"blob/v{AUDITOR_VERSION}/docs/AUDITOR_RULES.md"
 )
 MANIFEST = ".maintainer-defense-kit.json"
@@ -1569,7 +1569,7 @@ def render_sarif(report: dict) -> dict:
                     "driver": {
                         "name": report["tool"]["name"],
                         "version": report["tool"]["version"],
-                        "informationUri": "https://github.com/thangldw/awesome-maintainer-defense",
+                        "informationUri": "https://github.com/thangldw/maintainer-desk",
                         "rules": list(rules.values()),
                     }
                 },

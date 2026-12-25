@@ -37,6 +37,7 @@
     "pilots/2026-08-24-awesome-maintainer-defense/README.md",
     "pilots/2026-11-11-awesome-maintainer-defense/README.md",
     "pilots/2026-12-25-awesome-maintainer-defense/README.md",
+    "pilots/2026-12-26-awesome-maintainer-defense/README.md",
     "pilots/README.md",
     "policies/AI_CONTRIBUTIONS.ja.md",
     "policies/AI_CONTRIBUTIONS.md",
@@ -47,7 +48,10 @@
     "responses/low-quality-pr.md",
     "responses/reproduction-needed.md",
     "skills/audit-repository-workflows/SKILL.md",
-    "skills/audit-repository-workflows/references/commands.md"
+    "skills/audit-repository-workflows/references/commands.md",
+    "skills/triage-github-issues-and-prs/SKILL.md",
+    "skills/triage-github-issues-and-prs/references/commands.md",
+    "skills/triage-github-issues-and-prs/references/replies.md"
   ],
   "generated_markdown": [
     "docs/AUDITOR_EVALUATION.md",
