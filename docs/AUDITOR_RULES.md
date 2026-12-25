@@ -110,4 +110,4 @@ Automation uses identity, account age, profile, fork, or contribution-history ch
 
 Destructive automation is present but the checkout contains no discoverable reconsideration route. Document a human owner, channel, response expectation, reopening process, and emergency disable path. No direct framework mapping is claimed.
 
-Report a minimal, sanitized false-positive case through the [auditor false-positive form](https://github.com/thangldw/awesome-maintainer-defense/issues/new?template=auditor-false-positive.yml).
+Report a minimal, sanitized false-positive case through the [auditor false-positive form](https://github.com/thangldw/maintainer-desk/issues/new?template=auditor-false-positive.yml).

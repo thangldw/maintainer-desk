@@ -32,8 +32,7 @@ def source_entries() -> dict[str, Path]:
         "SUPPORT.md": ROOT / "SUPPORT.md",
         "TERMS.md": ROOT / "TERMS.md",
     }
-    skill_root = ROOT / "skills/audit-repository-workflows"
-    for path in skill_root.rglob("*"):
+    for path in (ROOT / "skills").rglob("*"):
         if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
             continue
         relative = path.relative_to(ROOT).as_posix()

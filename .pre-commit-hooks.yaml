@@ -1,7 +1,7 @@
 # pre-commit hooks published by this repository (https://pre-commit.com).
 # Usage in a target repository's .pre-commit-config.yaml:
 #
-#   - repo: https://github.com/thangldw/awesome-maintainer-defense
+#   - repo: https://github.com/thangldw/maintainer-desk
 #     rev: <tag or full commit SHA>
 #     hooks:
 #       - id: maintainer-defense-audit

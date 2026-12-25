@@ -4,7 +4,7 @@ The pilot program collects maintainer-reviewed evidence without ranking reposito
 
 ## Authority and consent
 
-A repository maintainer or explicitly authorized representative starts a pilot through the [pilot issue form](https://github.com/thangldw/awesome-maintainer-defense/issues/new?template=auditor-pilot.yml). They identify the public repository, pin a full target commit SHA, state their role, choose a disclosure level, and consent to the selected publication. Silence, a public URL, or an unsolicited audit is not publication consent.
+A repository maintainer or explicitly authorized representative starts a pilot through the [pilot issue form](https://github.com/thangldw/maintainer-desk/issues/new?template=auditor-pilot.yml). They identify the public repository, pin a full target commit SHA, state their role, choose a disclosure level, and consent to the selected publication. Silence, a public URL, or an unsolicited audit is not publication consent.
 
 ## Procedure
 

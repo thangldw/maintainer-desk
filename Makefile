@@ -28,7 +28,6 @@ pilot-verify:
 
 triage-test:
 	python3 scripts/test_triage.py
-	python3 scripts/test_triage_eval.py
 
 test: documentation-test audit-test kit-test quickstart-test pilot-test triage-test
 

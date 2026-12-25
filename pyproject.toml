@@ -32,10 +32,10 @@ maintainer-defense = "maintainer_defense_kit:main"
 maintainer-defense-kit = "maintainer_defense_kit:main"
 
 [project.urls]
-Homepage = "https://github.com/thangldw/awesome-maintainer-defense"
-Documentation = "https://github.com/thangldw/awesome-maintainer-defense/blob/v1.3.0/docs/AUDITOR.md"
-Issues = "https://github.com/thangldw/awesome-maintainer-defense/issues"
-Source = "https://github.com/thangldw/awesome-maintainer-defense"
+Homepage = "https://github.com/thangldw/maintainer-desk"
+Documentation = "https://github.com/thangldw/maintainer-desk/blob/v1.3.0/docs/AUDITOR.md"
+Issues = "https://github.com/thangldw/maintainer-desk/issues"
+Source = "https://github.com/thangldw/maintainer-desk"
 
 [tool.setuptools]
 py-modules = ["maintainer_defense_kit"]

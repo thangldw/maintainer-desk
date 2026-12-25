@@ -1,13 +1,22 @@
 {
   "name": "awesome-maintainer-defense",
+  "displayName": "Maintainer Desk",
   "version": "1.3.0",
-  "description": "Read-only repository governance and GitHub Actions risk audits with reviewable patches.",
+  "description": "Triage open issues and pull requests with evidence and draft replies, and audit repository governance and GitHub Actions risk. Never posts to GitHub or edits your repository.",
   "author": {
     "name": "Thang Luu",
     "url": "https://github.com/thangldw"
   },
-  "homepage": "https://github.com/thangldw/awesome-maintainer-defense",
-  "repository": "https://github.com/thangldw/awesome-maintainer-defense",
+  "homepage": "https://github.com/thangldw/maintainer-desk",
+  "repository": "https://github.com/thangldw/maintainer-desk",
   "license": "Apache-2.0",
-  "keywords": ["github-actions", "repository-security", "governance", "audit"]
+  "keywords": [
+    "issue-triage",
+    "pull-requests",
+    "maintainers",
+    "github-actions",
+    "repository-security",
+    "governance",
+    "audit"
+  ]
 }

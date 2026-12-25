@@ -1,7 +1,7 @@
 class MaintainerDefenseKit < Formula
   desc "Audit repository governance and GitHub Actions risk offline"
-  homepage "https://github.com/thangldw/awesome-maintainer-defense"
-  url "https://github.com/thangldw/awesome-maintainer-defense/releases/download/v1.3.0/maintainer-defense-kit.py"
+  homepage "https://github.com/thangldw/maintainer-desk"
+  url "https://github.com/thangldw/maintainer-desk/releases/download/v1.3.0/maintainer-defense-kit.py"
   sha256 "ebf58100e5602a68cf146c1a083a27616dc254ee2929fbb5361f873db2960725"
   license "Apache-2.0"
 

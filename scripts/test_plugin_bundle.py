@@ -21,15 +21,19 @@ BUILDER = ROOT / "scripts/build_plugin_bundle.py"
 
 class PluginBundleTests(unittest.TestCase):
     def test_skill_frontmatter_is_discoverable(self) -> None:
-        text = (ROOT / "skills/audit-repository-workflows/SKILL.md").read_text(encoding="utf-8")
-        frontmatter = text.split("---", 2)[1]
-        self.assertIn("name: audit-repository-workflows", frontmatter)
-        description = next(
-            line.removeprefix("description: ")
-            for line in frontmatter.splitlines()
-            if line.startswith("description: ")
-        )
-        self.assertTrue(description.startswith("Use when "), description)
+        for name in ("audit-repository-workflows", "triage-contributions"):
+            with self.subTest(skill=name):
+                text = (ROOT / f"skills/{name}/SKILL.md").read_text(encoding="utf-8")
+                frontmatter = text.split("---", 2)[1]
+                self.assertIn(f"name: {name}\n", frontmatter)
+                self.assertIn("\ndescription: Use when ", frontmatter)
+
+    def test_display_name_is_shared_and_plugin_id_is_stable(self) -> None:
+        for host in ("claude", "codex", "kimi"):
+            with self.subTest(host=host):
+                manifest = json.loads((ROOT / f".{host}-plugin/plugin.json").read_text(encoding="utf-8"))
+                self.assertEqual(manifest["name"], "awesome-maintainer-defense")
+                self.assertEqual(manifest.get("interface", manifest)["displayName"], "Maintainer Desk")
 
     def test_manifest_is_read_only_and_current(self) -> None:
         manifest = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
@@ -49,6 +53,11 @@ class PluginBundleTests(unittest.TestCase):
                 "skills/audit-repository-workflows/references/commands.md",
                 "skills/audit-repository-workflows/scripts/run_auditor.py",
                 "skills/audit-repository-workflows/scripts/maintainer-defense.py",
+                "skills/triage-contributions/SKILL.md",
+                "skills/triage-contributions/agents/openai.yaml",
+                "skills/triage-contributions/references/commands.md",
+                "skills/triage-contributions/references/replies.md",
+                "skills/triage-contributions/scripts/triage.py",
                 "assets/plugin-icon.png",
                 "LICENSE",
                 "PRIVACY.md",
@@ -86,6 +95,14 @@ class PluginBundleTests(unittest.TestCase):
                 result.stdout.strip(),
                 f"maintainer-defense auditor {EXPECTED_VERSION}; kit {EXPECTED_VERSION}",
             )
+            issues = Path(tmp) / "issues.json"
+            issues.write_text("[]", encoding="utf-8")
+            triage = subprocess.run(
+                [sys.executable, str(Path(tmp) / "skills/triage-contributions/scripts/triage.py"),
+                 "--issues", str(issues)],
+                text=True, capture_output=True, check=True,
+            )
+            self.assertEqual(json.loads(triage.stdout)["items"], [])
 
     def test_sha256sums_covers_every_public_asset(self) -> None:
         checksums = DIST / "SHA256SUMS.txt"

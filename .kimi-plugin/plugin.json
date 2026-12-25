@@ -1,20 +1,28 @@
 {
   "name": "awesome-maintainer-defense",
   "version": "1.3.0",
-  "description": "Read-only repository governance and GitHub Actions risk audits with reviewable patches.",
+  "description": "Triage open issues and pull requests with evidence and draft replies, and audit repository governance and GitHub Actions risk. Never posts to GitHub or edits your repository.",
   "author": {
     "name": "Thang Luu",
     "url": "https://github.com/thangldw"
   },
-  "homepage": "https://github.com/thangldw/awesome-maintainer-defense",
+  "homepage": "https://github.com/thangldw/maintainer-desk",
   "license": "Apache-2.0",
-  "keywords": ["github-actions", "repository-security", "governance", "audit"],
+  "keywords": [
+    "issue-triage",
+    "pull-requests",
+    "maintainers",
+    "github-actions",
+    "repository-security",
+    "governance",
+    "audit"
+  ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Awesome Maintainer Defense",
-    "shortDescription": "Audit repository trust boundaries safely",
-    "longDescription": "Inspect repository policy, GitHub Actions trust boundaries, and moderation automation without network access or repository mutation; generate reviewable remediation patches on request.",
+    "displayName": "Maintainer Desk",
+    "shortDescription": "Triage issues, PRs, repo risk",
+    "longDescription": "Sort open issues and pull requests into a short queue with evidence and draft replies, and audit repository policy, GitHub Actions trust boundaries, and moderation automation. Triage reads GitHub through your own access and never posts. The audit runs on local files without network access and writes fixes only as a patch for review.",
     "developerName": "Thang Luu",
-    "websiteURL": "https://github.com/thangldw/awesome-maintainer-defense"
+    "websiteURL": "https://github.com/thangldw/maintainer-desk"
   }
 }
