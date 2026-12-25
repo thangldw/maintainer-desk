@@ -5,7 +5,7 @@ backend-path = ["."]
 
 [project]
 name = "maintainer-defense-kit"
-version = "1.4.0"
+version = "1.4.1"
 description = "Offline auditor and reversible defense kit for repository governance and GitHub Actions risk"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -33,7 +33,7 @@ maintainer-defense-kit = "maintainer_defense_kit:main"
 
 [project.urls]
 Homepage = "https://github.com/thangldw/maintainer-desk"
-Documentation = "https://github.com/thangldw/maintainer-desk/blob/v1.4.0/docs/AUDITOR.md"
+Documentation = "https://github.com/thangldw/maintainer-desk/blob/v1.4.1/docs/AUDITOR.md"
 Issues = "https://github.com/thangldw/maintainer-desk/issues"
 Source = "https://github.com/thangldw/maintainer-desk"
 

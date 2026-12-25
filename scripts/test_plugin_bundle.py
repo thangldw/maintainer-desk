@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-EXPECTED_VERSION = "1.4.0"
+EXPECTED_VERSION = "1.4.1"
 BUNDLE = DIST / f"awesome-maintainer-defense-openai-skills-v{EXPECTED_VERSION}.zip"
 BUILDER = ROOT / "scripts/build_plugin_bundle.py"
 
@@ -69,6 +69,8 @@ class PluginBundleTests(unittest.TestCase):
             self.assertTrue(all(item.date_time == (1980, 1, 1, 0, 0, 0) for item in archive.infolist()))
             manifest = json.loads(archive.read(".codex-plugin/plugin.json"))
             self.assertEqual(manifest["version"], EXPECTED_VERSION)
+            for field in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
+                self.assertTrue(manifest["interface"][field].startswith("https://"), field)
             self.assertEqual(
                 archive.read("skills/audit-repository-workflows/scripts/maintainer-defense.py"),
                 (DIST / "maintainer-defense-kit.py").read_bytes(),

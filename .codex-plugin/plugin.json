@@ -1,6 +1,6 @@
 {
   "name": "awesome-maintainer-defense",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Triage open issues and pull requests with evidence and draft replies, and audit repository governance and GitHub Actions risk. Never posts to GitHub or edits your repository.",
   "author": {
     "name": "Thang Luu",
@@ -29,6 +29,7 @@
       "Read"
     ],
     "websiteURL": "https://github.com/thangldw/maintainer-desk",
+    "supportURL": "https://github.com/thangldw/maintainer-desk/blob/main/SUPPORT.md",
     "privacyPolicyURL": "https://github.com/thangldw/maintainer-desk/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/thangldw/maintainer-desk/blob/main/TERMS.md",
     "defaultPrompt": [
