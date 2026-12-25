@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "allow_aggregate_metrics": false,
+    "auditor_version": "1.4.2",
+    "command": "python3 dist/maintainer-defense-kit.py audit . --format json",
+    "disclosure": "repository-and-sanitized-results",
+    "limitations": [
+      "Owner-directed dogfood performed by the implementation agent under owner direction; not an independent review.",
+      "One self-audit cannot establish real-world precision, recall, usefulness, or representativeness.",
+      "The offline auditor cannot observe GitHub-hosted rulesets, branch protection, organization policy, or other external settings."
+    ],
+    "pilot_id": "2026-12-26-maintainer-desk-1.4.2",
+    "pilot_type": "internal-owner-directed",
+    "reviewer_role": "implementation-agent-under-owner-direction",
+    "run_at": "2026-12-25T17:21:13Z",
+    "source_commit": "4f8c5e2a9a532818144fa4d4a852f3010445beba",
+    "standalone_sha256": "768cf42ed55e8947632bf911f7ecb78993dd64a8a4cde78f943082f06c9fe8a7",
+    "target_commit": "4f8c5e2a9a532818144fa4d4a852f3010445beba",
+    "target_repository": "thangldw/maintainer-desk"
+  },
+  "reports": {
+    "effective": {
+      "findings": [],
+      "schema_version": 1,
+      "summary": {
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "note": 0
+        },
+        "total": 0
+      },
+      "target": ".",
+      "tool": {
+        "name": "maintainer-defense",
+        "version": "1.4.2"
+      }
+    },
+    "raw": {
+      "findings": [],
+      "schema_version": 1,
+      "summary": {
+        "by_severity": {
+          "critical": 0,
+          "high": 0,
+          "low": 0,
+          "medium": 0,
+          "note": 0
+        },
+        "total": 0
+      },
+      "target": ".",
+      "tool": {
+        "name": "maintainer-defense",
+        "version": "1.4.2"
+      }
+    }
+  },
+  "reviews": [],
+  "schema_version": 1,
+  "summary": {
+    "classification_counts": {
+      "false-positive": 0,
+      "not-applicable": 0,
+      "true-positive": 0,
+      "unresolved": 0
+    },
+    "effective_findings": 0,
+    "independently_labeled": 0,
+    "raw_findings": 0,
+    "suppressed_findings": 0
+  }
+}
