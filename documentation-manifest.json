@@ -47,7 +47,10 @@
     "responses/low-quality-pr.md",
     "responses/reproduction-needed.md",
     "skills/audit-repository-workflows/SKILL.md",
-    "skills/audit-repository-workflows/references/commands.md"
+    "skills/audit-repository-workflows/references/commands.md",
+    "skills/triage-contributions/SKILL.md",
+    "skills/triage-contributions/references/commands.md",
+    "skills/triage-contributions/references/replies.md"
   ],
   "generated_markdown": [
     "docs/AUDITOR_EVALUATION.md",

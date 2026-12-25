@@ -7,6 +7,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import socket
 import tempfile
 import time
@@ -349,6 +350,40 @@ class SafetyTests(TriageCase):
         code, _, errors = self.run_cli("--issues", path)
         self.assertEqual((code, json.loads(path.read_text())), (1, [issue()]))
         self.assertIn("overwrite", errors)
+
+
+class SkillContractTests(unittest.TestCase):
+    SKILL = SCRIPT.parents[1]
+
+    def setUp(self):
+        self.commands = (self.SKILL / "references/commands.md").read_text(encoding="utf-8")
+        self.skill = (self.SKILL / "SKILL.md").read_text(encoding="utf-8")
+
+    def test_frontmatter_is_discoverable(self):
+        frontmatter = self.skill.split("---", 2)[1]
+        self.assertIn("name: triage-contributions\n", frontmatter)
+        self.assertIn("description: Use when ", frontmatter)
+
+    def test_documented_exports_match_the_script(self):
+        exported = [line.split("--json ", 1)[1].split()[0].split(",")
+                    for line in self.commands.splitlines() if line.startswith(("gh issue", "gh pr"))]
+        expected = [triage.COMMON_FIELDS, triage.PR_FIELDS, triage.CLOSED_FIELDS, triage.COMMON_FIELDS]
+        self.assertEqual([sorted(fields) for fields in exported], [sorted(fields) for fields in expected])
+
+    def test_only_read_commands_are_documented(self):
+        used = set(re.findall(r"^gh (\w+ \w+)", self.commands, re.MULTILINE))
+        self.assertEqual(used, {"repo view", "issue list", "pr list", "issue view"})
+
+    def test_every_fact_is_documented(self):
+        pattern = r"MD-TR-\d{3}"
+        emitted = set(re.findall(pattern, SCRIPT.read_text(encoding="utf-8")))
+        documented = set(re.findall(rf"^\| ({pattern})", self.commands, re.MULTILINE))
+        self.assertEqual(documented, emitted)
+
+    def test_links_resolve_inside_the_skill(self):
+        for target in re.findall(r"\]\(([^)#]+)\)", self.skill):
+            with self.subTest(target=target):
+                self.assertTrue((self.SKILL / target).is_file())
 
 
 if __name__ == "__main__":
