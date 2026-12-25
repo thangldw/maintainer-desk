@@ -1,7 +1,7 @@
 {
   "name": "awesome-maintainer-defense",
   "displayName": "Maintainer Desk",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Triage open issues and pull requests with evidence and draft replies, and audit repository governance and GitHub Actions risk. Never posts to GitHub or edits your repository.",
   "author": {
     "name": "Thang Luu",

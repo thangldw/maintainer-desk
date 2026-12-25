@@ -1,16 +1,16 @@
 # Distribution
 
-Version `1.3.0` is distributed through one source repository, one PyPI project, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
+Version `1.4.0` is distributed through one source repository, one PyPI project, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
 
 ## Release artifacts
 
 - `maintainer-defense-kit.py` and its SHA-256 file.
 - Compatibility standalone `maintainer-defense.py` and its SHA-256 file.
 - Python wheel and source distribution for `maintainer-defense-kit`.
-- Deterministic `awesome-maintainer-defense-openai-skills-v1.3.0.zip`.
+- Deterministic `awesome-maintainer-defense-openai-skills-v1.4.0.zip`.
 - `SHA256SUMS.txt` covering every public release asset.
 
-The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.3.0` before tagging.
+The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.4.0` before tagging.
 
 ## Publication controls
 
@@ -22,7 +22,7 @@ The Claude listing is `awesome-maintainer-defense` in `anthropic-plugin-director
 
 ## Consumer verification
 
-Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-defense-kit==1.3.0` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.3.0` and the expected skill before treating publication as complete.
+Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-defense-kit==1.4.0` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.4.0` and both expected skills (audit and triage) before treating publication as complete.
 
 ## Recovery
 

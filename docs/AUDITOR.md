@@ -58,7 +58,7 @@ The repository publishes a [pre-commit](https://pre-commit.com) hook (`.pre-comm
 ```yaml
 repos:
   - repo: https://github.com/thangldw/maintainer-desk
-    rev: v1.3.0  # or a full commit SHA
+    rev: v1.4.0  # or a full commit SHA
     hooks:
       - id: maintainer-defense-audit
 ```
