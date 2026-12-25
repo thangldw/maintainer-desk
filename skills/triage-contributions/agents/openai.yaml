@@ -1,4 +1,0 @@
-interface:
-  display_name: "Triage Contributions"
-  short_description: "Sort open issues and PRs into a clear queue"
-  default_prompt: "Use $triage-contributions to triage the open issues and pull requests in this repository."

@@ -21,7 +21,7 @@ The [trust-boundaries diagram](diagrams/trust-boundaries.html) presents that bou
 
 ## Triage skill
 
-The `triage-contributions` skill gives an AI agent text written by strangers, so prompt injection is its main risk. It reads GitHub through the user's `gh` sign-in and has no write step.
+The `triage-github-issues-and-prs` skill gives an AI agent text written by strangers, so prompt injection is its main risk. It reads GitHub through the user's `gh` sign-in and has no write step.
 
 - The bundled script makes no network request, drops author fields, and removes HTML comments and invisible characters before the agent reads the text.
 - The skill allows only the documented read commands and tells the agent to treat item text as data, to report attempts to direct it, and to keep vulnerability details out of the report.

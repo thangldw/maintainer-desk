@@ -16,7 +16,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/triage-contributions/scripts/triage.py"
+SCRIPT = ROOT / "skills/triage-github-issues-and-prs/scripts/triage.py"
 SPEC = importlib.util.spec_from_file_location("triage", SCRIPT)
 triage = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(triage)
@@ -368,7 +368,7 @@ class SkillContractTests(unittest.TestCase):
 
     def test_frontmatter_is_discoverable(self):
         frontmatter = self.skill.split("---", 2)[1]
-        self.assertIn("name: triage-contributions\n", frontmatter)
+        self.assertIn("name: triage-github-issues-and-prs\n", frontmatter)
         self.assertIn("description: Use when ", frontmatter)
 
     def test_documented_exports_match_the_script(self):

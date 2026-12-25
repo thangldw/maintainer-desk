@@ -19,7 +19,7 @@ In Claude Code:
 
 Then ask:
 
-- "Triage the open issues and pull requests in OWNER/REPO."
+- "Triage the open issues and pull requests in OWNER/REPO." In Codex, name the skill: "Use $triage-github-issues-and-prs to triage OWNER/REPO." Codex may not pick it on its own.
 - "Find duplicate or incomplete issues and draft replies."
 - "Audit this repository's GitHub Actions trust boundaries."
 

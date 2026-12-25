@@ -18,7 +18,7 @@ Create a private temporary directory and use the printed path as `WORK`:
 mktemp -d "${TMPDIR:-/tmp}/triage.XXXXXX"
 ```
 
-These exports only read, and can run at the same time:
+These exports only read, and can run at the same time. They write to files, so they print nothing when they succeed; exit code 0 means the export worked. Continue with step 3.
 
 ```bash
 gh issue list -R OWNER/REPO --state open --limit 50 --json number,title,body,labels,createdAt,updatedAt,url > "WORK/issues.json"

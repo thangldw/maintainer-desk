@@ -21,7 +21,7 @@ BUILDER = ROOT / "scripts/build_plugin_bundle.py"
 
 class PluginBundleTests(unittest.TestCase):
     def test_skill_frontmatter_is_discoverable(self) -> None:
-        for name in ("audit-repository-workflows", "triage-contributions"):
+        for name in ("audit-repository-workflows", "triage-github-issues-and-prs"):
             with self.subTest(skill=name):
                 text = (ROOT / f"skills/{name}/SKILL.md").read_text(encoding="utf-8")
                 frontmatter = text.split("---", 2)[1]
@@ -53,11 +53,11 @@ class PluginBundleTests(unittest.TestCase):
                 "skills/audit-repository-workflows/references/commands.md",
                 "skills/audit-repository-workflows/scripts/run_auditor.py",
                 "skills/audit-repository-workflows/scripts/maintainer-defense.py",
-                "skills/triage-contributions/SKILL.md",
-                "skills/triage-contributions/agents/openai.yaml",
-                "skills/triage-contributions/references/commands.md",
-                "skills/triage-contributions/references/replies.md",
-                "skills/triage-contributions/scripts/triage.py",
+                "skills/triage-github-issues-and-prs/SKILL.md",
+                "skills/triage-github-issues-and-prs/agents/openai.yaml",
+                "skills/triage-github-issues-and-prs/references/commands.md",
+                "skills/triage-github-issues-and-prs/references/replies.md",
+                "skills/triage-github-issues-and-prs/scripts/triage.py",
                 "assets/plugin-icon.png",
                 "LICENSE",
                 "PRIVACY.md",
@@ -98,7 +98,7 @@ class PluginBundleTests(unittest.TestCase):
             issues = Path(tmp) / "issues.json"
             issues.write_text("[]", encoding="utf-8")
             triage = subprocess.run(
-                [sys.executable, str(Path(tmp) / "skills/triage-contributions/scripts/triage.py"),
+                [sys.executable, str(Path(tmp) / "skills/triage-github-issues-and-prs/scripts/triage.py"),
                  "--issues", str(issues)],
                 text=True, capture_output=True, check=True,
             )
