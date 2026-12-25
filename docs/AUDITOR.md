@@ -53,12 +53,12 @@ maintainer-defense audit . --compare-ref origin/main --new-only --fail-on high
 
 ## pre-commit hook
 
-The repository publishes a [pre-commit](https://pre-commit.com) hook (`.pre-commit-hooks.yaml`). Pin `rev` to a full commit SHA, or to a release tag from the first release that contains the hook file (v1.2.0 does not):
+The repository publishes a [pre-commit](https://pre-commit.com) hook (`.pre-commit-hooks.yaml`). Pin `rev` to a full commit SHA, or to release tag `v1.3.0` or later (earlier tags do not contain the hook file):
 
 ```yaml
 repos:
   - repo: https://github.com/thangldw/awesome-maintainer-defense
-    rev: <full commit SHA or release tag>
+    rev: v1.3.0  # or a full commit SHA
     hooks:
       - id: maintainer-defense-audit
 ```

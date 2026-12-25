@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-08-23",
+  "verified_on": "2026-12-25",
   "pins": [
     {
       "repository": "actions/checkout",
@@ -32,7 +32,7 @@
     },
     {
       "repository": "peakoss/anti-slop",
-      "tag": "v0",
+      "tag": "v0.3.0",
       "sha": "57858eead489d08b255fab2af45a506c2ca6eab2",
       "metadata_path": "action.yaml",
       "commit_verified": true
@@ -60,8 +60,8 @@
     },
     {
       "repository": "github/codeql-action",
-      "tag": "v4",
-      "sha": "db488ddef3bf6cb639b32c2e9a7c0a7ea8271d28",
+      "tag": "v4.39.7",
+      "sha": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
       "metadata_path": "upload-sarif/action.yml",
       "commit_verified": true
     },

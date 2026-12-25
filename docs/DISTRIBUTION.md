@@ -1,26 +1,28 @@
 # Distribution
 
-Version `1.2.0` is distributed through one source repository, one PyPI project, GitHub release artifacts, and the existing ChatGPT/Codex plugin listing. A channel is verified only after its public artifact is fetched and checked.
+Version `1.3.0` is distributed through one source repository, one PyPI project, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
 
 ## Release artifacts
 
 - `maintainer-defense-kit.py` and its SHA-256 file.
 - Compatibility standalone `maintainer-defense.py` and its SHA-256 file.
 - Python wheel and source distribution for `maintainer-defense-kit`.
-- Deterministic `awesome-maintainer-defense-openai-skills-v1.2.0.zip`.
+- Deterministic `awesome-maintainer-defense-openai-skills-v1.3.0.zip`.
 - `SHA256SUMS.txt` covering every public release asset.
 
-The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.2.0` before tagging.
+The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.3.0` before tagging.
 
 ## Publication controls
 
-There is no hosted release workflow (removed on 2026-12-18); releases are built and published from a local checkout with full history. Before tagging, run `make test validate pilot-verify package distribution-test`. Publish the GitHub release with `gh release create <tag> --verify-tag` and the built assets, and upload to PyPI with `twine upload --skip-existing dist/*` so a partial run can be resumed without overwriting package files.
+There is no hosted release workflow (removed on 2026-12-18); releases are built and published from a local checkout with full history. Before tagging, run `make test validate pilot-verify package distribution-test`, plus `make pins metadata` (both query the live GitHub API) and `claude plugin validate .`. Merge the release branch with a merge commit or fast-forward: the pilot pins a commit that a squash merge would drop. Publish the GitHub release with `gh release create <tag> --verify-tag` and the built assets, and upload to PyPI with `twine upload --skip-existing dist/*` so a partial run can be resumed without overwriting package files.
 
 The OpenAI bundle updates the existing listing [`plugins_6a6edab2886c81918be9c9772e4ca904`](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904). Release automation must not create another listing or modify unrelated plugins. Listing metadata, Security category, support URL, skill content, prompts, scan result, attestations, review approval, and final public version are verified separately in OpenAI Platform.
 
+The Claude listing is `awesome-maintainer-defense` in `anthropic-plugin-directory`, pinned to one commit of this repository. After the tag is published, update that listing to the tagged commit in the developer portal and confirm the directory shows the new version.
+
 ## Consumer verification
 
-Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-defense-kit==1.2.0` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.2.0` and the expected skill before treating publication as complete.
+Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-defense-kit==1.3.0` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.3.0` and the expected skill before treating publication as complete.
 
 ## Recovery
 

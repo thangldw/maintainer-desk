@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Record submission quality signals in the job summary
-        uses: peakoss/anti-slop@57858eead489d08b255fab2af45a506c2ca6eab2 # v0
+        uses: peakoss/anti-slop@57858eead489d08b255fab2af45a506c2ca6eab2 # v0.3.0
         with:
           # Six submission-quality checks. Four failures are required to flag a PR.
           max-failures: 4
