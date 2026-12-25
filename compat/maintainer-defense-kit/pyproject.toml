@@ -8,6 +8,7 @@ version = "1.4.2"
 description = "Renamed to maintainer-desk; this package installs it"
 requires-python = ">=3.10"
 license = "Apache-2.0"
+authors = [{name = "Thang Luu"}]
 dependencies = ["maintainer-desk>=1.4.2"]
 classifiers = ["Development Status :: 7 - Inactive"]
 
