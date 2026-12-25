@@ -33,7 +33,7 @@ Put each item in the first group that fits.
 | Group | Use when |
 | --- | --- |
 | `private-security-route` | It appears to disclose an unfixed vulnerability in this project. MD-TR-009 alone is not enough: a security feature request or a dependency bump is not a disclosure. |
-| `possible-duplicate` | You read both items and they describe the same problem or change. MD-TR-008 alone is not enough. |
+| `possible-duplicate` | You read both items and they describe the same problem or change. MD-TR-008 alone is not enough. When both are open, keep the clearer one (or the older, if equal) in the group it would otherwise get, and put only the other here. |
 | `needs-information` | A specific missing detail blocks review, and you can name it. |
 | `needs-scope-decision` | It is clear, but a maintainer must decide whether the project wants it. |
 | `ready-for-review` | A maintainer can start now. Mention failing checks or conflicts. |

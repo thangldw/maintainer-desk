@@ -15,7 +15,7 @@ If `gh` is missing, signed out, or refused, stop and show the error. Suggest `gh
 Create a private temporary directory and use the printed path as `WORK`:
 
 ```bash
-mktemp -d
+mktemp -d "${TMPDIR:-/tmp}/triage.XXXXXX"
 ```
 
 These exports only read, and can run at the same time:
