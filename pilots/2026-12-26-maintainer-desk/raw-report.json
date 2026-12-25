@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "maintainer-defense",
+    "version": "1.4.1"
+  },
+  "target": ".",
+  "summary": {
+    "total": 0,
+    "by_severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "note": 0
+    }
+  },
+  "findings": []
+}
