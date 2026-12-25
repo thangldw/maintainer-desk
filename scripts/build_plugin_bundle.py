@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-VERSION = "1.4.1"
+VERSION = "1.4.2"
 BUNDLE_NAME = f"awesome-maintainer-defense-openai-skills-v{VERSION}.zip"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 RELEASE_FILES = (
@@ -17,6 +17,8 @@ RELEASE_FILES = (
     "maintainer-defense-kit.py.sha256",
     "maintainer-defense.py",
     "maintainer-defense.py.sha256",
+    f"maintainer_desk-{VERSION}-py3-none-any.whl",
+    f"maintainer_desk-{VERSION}.tar.gz",
     f"maintainer_defense_kit-{VERSION}-py3-none-any.whl",
     f"maintainer_defense_kit-{VERSION}.tar.gz",
     BUNDLE_NAME,

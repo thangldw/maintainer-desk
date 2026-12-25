@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-EXPECTED_VERSION = "1.4.1"
+EXPECTED_VERSION = "1.4.2"
 
 
 class DistributionTests(unittest.TestCase):
@@ -40,6 +40,8 @@ class DistributionTests(unittest.TestCase):
                 ROOT / ".kimi-plugin/plugin.json",
             )
         }
+        compat = (ROOT / "compat/maintainer-defense-kit/pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn(f'\nversion = "{EXPECTED_VERSION}"\n', compat)
         self.assertEqual(plugin_versions, {EXPECTED_VERSION})
 
     def test_standalone_assets_and_formula(self) -> None:
@@ -84,38 +86,38 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(json.loads(audit.stdout)["schema_version"], 1)
 
     def test_wheel_and_sdist_contracts(self) -> None:
-        wheel_name = f"maintainer_defense_kit-{EXPECTED_VERSION}-py3-none-any.whl"
-        sdist_name = f"maintainer_defense_kit-{EXPECTED_VERSION}.tar.gz"
+        wheel_name = f"maintainer_desk-{EXPECTED_VERSION}-py3-none-any.whl"
+        sdist_name = f"maintainer_desk-{EXPECTED_VERSION}.tar.gz"
         wheel = DIST / wheel_name
         sdist = DIST / sdist_name
         self.assertTrue(wheel.is_file(), f"missing {wheel_name}; run make package")
         self.assertTrue(sdist.is_file(), f"missing {sdist_name}; run make package")
         with zipfile.ZipFile(wheel) as archive:
             names = set(archive.namelist())
-            dist_info = f"maintainer_defense_kit-{EXPECTED_VERSION}.dist-info"
+            dist_info = f"maintainer_desk-{EXPECTED_VERSION}.dist-info"
             required = {
-                "maintainer_defense_kit.py",
+                "maintainer_desk.py",
                 f"{dist_info}/entry_points.txt",
                 f"{dist_info}/METADATA",
             }
             self.assertFalse(required - names)
             entries = archive.read(f"{dist_info}/entry_points.txt").decode("utf-8")
-            self.assertIn("maintainer-defense = maintainer_defense_kit:main", entries)
+            self.assertIn("maintainer-defense = maintainer_desk:main", entries)
             metadata = archive.read(f"{dist_info}/METADATA").decode("utf-8")
             self.assertIn(f"Version: {EXPECTED_VERSION}", metadata)
         with tarfile.open(sdist, "r:gz") as archive:
-            prefix = f"maintainer_defense_kit-{EXPECTED_VERSION}/"
+            prefix = f"maintainer_desk-{EXPECTED_VERSION}/"
             names = set(archive.getnames())
             required = {
                 f"{prefix}pyproject.toml",
                 f"{prefix}build_backend.py",
-                f"{prefix}generated/maintainer_defense_kit.py",
+                f"{prefix}generated/maintainer_desk.py",
                 f"{prefix}maintainer-defense-config.schema.json",
             }
             self.assertFalse(required - names)
 
     def test_clean_wheel_install_smoke(self) -> None:
-        wheel = DIST / f"maintainer_defense_kit-{EXPECTED_VERSION}-py3-none-any.whl"
+        wheel = DIST / f"maintainer_desk-{EXPECTED_VERSION}-py3-none-any.whl"
         self.assertTrue(wheel.is_file(), f"missing {wheel}; run make package")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -147,7 +149,7 @@ class DistributionTests(unittest.TestCase):
             self.assertEqual(json.loads(audit.stdout)["schema_version"], 1)
 
     def test_clean_sdist_install_smoke(self) -> None:
-        sdist = DIST / f"maintainer_defense_kit-{EXPECTED_VERSION}.tar.gz"
+        sdist = DIST / f"maintainer_desk-{EXPECTED_VERSION}.tar.gz"
         self.assertTrue(sdist.is_file(), f"missing {sdist}; run make package")
         with tempfile.TemporaryDirectory() as tmp:
             environment = Path(tmp) / "venv"
@@ -167,6 +169,38 @@ class DistributionTests(unittest.TestCase):
                 version.stdout.strip(),
                 f"maintainer-defense auditor {EXPECTED_VERSION}; kit {EXPECTED_VERSION}",
             )
+
+    def test_old_package_name_upgrades_to_the_new_one(self) -> None:
+        """Install a stand-in for 1.4.1 that owns the shared files, then upgrade it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old = root / "old"
+            old.mkdir()
+            (old / "maintainer_defense_kit.py").write_text("def main():\n    print('old')\n", encoding="utf-8")
+            (old / "pyproject.toml").write_text(
+                '[build-system]\nrequires = ["setuptools>=77.0.3,<82"]\nbuild-backend = "setuptools.build_meta"\n'
+                '[project]\nname = "maintainer-defense-kit"\nversion = "1.4.1"\n'
+                '[project.scripts]\nmaintainer-defense = "maintainer_defense_kit:main"\n'
+                '[tool.setuptools]\npy-modules = ["maintainer_defense_kit"]\n', encoding="utf-8")
+            environment = root / "venv"
+            subprocess.run([sys.executable, "-m", "venv", str(environment)], check=True)
+            pip = [str(environment / "bin/python"), "-m", "pip", "install", "-q"]
+            subprocess.run([*pip, str(old)], check=True, capture_output=True)
+            subprocess.run([*pip, "--upgrade", "--no-index", "--find-links", str(DIST),
+                            f"maintainer-defense-kit=={EXPECTED_VERSION}"], check=True, capture_output=True)
+            expected = f"maintainer-defense auditor {EXPECTED_VERSION}; kit {EXPECTED_VERSION}"
+            for command in (
+                [str(environment / "bin/maintainer-defense")],
+                [str(environment / "bin/maintainer-desk")],
+                [str(environment / "bin/python"), "-m", "maintainer_defense_kit"],
+            ):
+                result = subprocess.run([*command, "--version"], text=True, capture_output=True, check=True)
+                self.assertEqual(result.stdout.strip(), expected)
+            imported = subprocess.run(
+                [str(environment / "bin/python"), "-c",
+                 "import maintainer_defense_kit as k; print(k.KIT_VERSION)"],
+                text=True, capture_output=True, check=True)
+            self.assertEqual(imported.stdout.strip(), EXPECTED_VERSION)
 
 
 if __name__ == "__main__":

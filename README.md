@@ -1,6 +1,6 @@
 # Maintainer Desk
 
-Triage open issues and pull requests, and audit repository risk, without handing over control of your repository. Formerly Awesome Maintainer Defense; the plugin ID, Python package and CLI names are unchanged.
+Triage open issues and pull requests, and audit repository risk, without handing over control of your repository. Formerly Awesome Maintainer Defense; the plugin ID and existing CLI names are unchanged.
 
 | Skill | What you get | Access |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ You decide and send everything. Neither skill scores contributors or guesses whe
 | --- | --- |
 | ChatGPT and Codex | [Maintainer Desk in the plugin directory](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904) |
 | Claude | [Claude plugin directory](https://claude.com/plugins): search for `awesome-maintainer-defense`, still listed as Awesome Maintainer Defense |
-| PyPI (auditor only) | [`maintainer-defense-kit`](https://pypi.org/project/maintainer-defense-kit/) |
+| PyPI (auditor only) | [`maintainer-desk`](https://pypi.org/project/maintainer-desk/) |
 | GitHub | [Latest release](https://github.com/thangldw/maintainer-desk/releases/latest) |
 
 ## Use the plugin
@@ -36,7 +36,7 @@ The directory version can trail the latest release. Triage needs the [GitHub CLI
 
 ## Auditor command line
 
-The auditor also runs without an AI agent. It reads local files only: no token, no network request, no execution of repository code. It does not check live GitHub settings. Python package `maintainer-defense-kit`, version 1.4.1.
+The auditor also runs without an AI agent. It reads local files only: no token, no network request, no execution of repository code. It does not check live GitHub settings. Python package `maintainer-desk` (formerly `maintainer-defense-kit`), version 1.4.2.
 
 ### Quickstart
 
@@ -52,15 +52,15 @@ Each finding has evidence, a severity and a stable rule ID. Output formats: `--f
 ### Install
 
 ```bash
-pipx install maintainer-defense-kit==1.4.1
+pipx install maintainer-desk==1.4.2
 maintainer-defense audit .
 ```
 
 Or download the standalone script and check its checksum:
 
 ```bash
-curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.1/maintainer-defense-kit.py
-curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.1/maintainer-defense-kit.py.sha256
+curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.2/maintainer-defense-kit.py
+curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.2/maintainer-defense-kit.py.sha256
 shasum -a 256 -c maintainer-defense-kit.py.sha256
 python3 maintainer-defense-kit.py audit .
 ```

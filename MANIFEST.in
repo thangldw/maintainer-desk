@@ -4,7 +4,7 @@ include pyproject.toml
 include build_backend.py
 include auditor-rules.json
 include maintainer-defense-config.schema.json
-include generated/maintainer_defense_kit.py
+include generated/maintainer_desk.py
 include scripts/build_standalone.py
 include scripts/install_kit.py
 recursive-include docs *.md

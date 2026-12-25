@@ -1,20 +1,20 @@
 # Distribution
 
-Version `1.4.1` is distributed through one source repository, one PyPI project, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
+Version `1.4.2` is distributed through one source repository, one PyPI project and its former name, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
 
 ## Release artifacts
 
 - `maintainer-defense-kit.py` and its SHA-256 file.
 - Compatibility standalone `maintainer-defense.py` and its SHA-256 file.
-- Python wheel and source distribution for `maintainer-defense-kit`.
-- Deterministic `awesome-maintainer-defense-openai-skills-v1.4.1.zip`.
+- Python wheel and source distribution for `maintainer-desk`, and for `maintainer-defense-kit`, the former name, which only installs `maintainer-desk`.
+- Deterministic `awesome-maintainer-defense-openai-skills-v1.4.2.zip`.
 - `SHA256SUMS.txt` covering every public release asset.
 
-The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.4.1` before tagging.
+The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.4.2` before tagging.
 
 ## Publication controls
 
-There is no hosted release workflow (removed on 2026-12-18); releases are built and published from a local checkout with full history. Before tagging, run `make test validate pilot-verify package distribution-test`, plus `make pins metadata` (both query the live GitHub API) and `claude plugin validate .`. Merge the release branch with a merge commit or fast-forward: the pilot pins a commit that a squash merge would drop. Publish the GitHub release with `gh release create <tag> --verify-tag` and the built assets, and upload to PyPI with `twine upload --skip-existing dist/*.whl dist/*.tar.gz` so a partial run can be resumed without overwriting package files.
+There is no hosted release workflow (removed on 2026-12-18); releases are built and published from a local checkout with full history. Before tagging, run `make test validate pilot-verify package distribution-test`, plus `make pins metadata` (both query the live GitHub API) and `claude plugin validate .`. Upload `maintainer-desk` to PyPI before `maintainer-defense-kit`, which depends on it. Merge the release branch with a merge commit or fast-forward: the pilot pins a commit that a squash merge would drop. Publish the GitHub release with `gh release create <tag> --verify-tag` and the built assets, and upload to PyPI with `twine upload --skip-existing dist/*.whl dist/*.tar.gz` so a partial run can be resumed without overwriting package files.
 
 The OpenAI bundle updates the existing listing [`plugins_6a6edab2886c81918be9c9772e4ca904`](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904). Release automation must not create another listing or modify unrelated plugins. Listing metadata, Security category, support URL, skill content, prompts, scan result, attestations, review approval, and final public version are verified separately in OpenAI Platform.
 
@@ -22,7 +22,7 @@ The Claude listing is `awesome-maintainer-defense` in `anthropic-plugin-director
 
 ## Consumer verification
 
-Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-defense-kit==1.4.1` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.4.1` and both expected skills (audit and triage) before treating publication as complete.
+Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-desk==1.4.2` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.4.2` and both expected skills (audit and triage) before treating publication as complete.
 
 ## Recovery
 

@@ -19,7 +19,7 @@ body:
     attributes:
       label: Auditor version
       description: Run `maintainer-defense --version`.
-      placeholder: "1.4.1"
+      placeholder: "1.4.2"
     validations:
       required: true
   - type: textarea

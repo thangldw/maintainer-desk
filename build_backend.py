@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def _prepare() -> None:
-    module = ROOT / "generated/maintainer_defense_kit.py"
+    module = ROOT / "generated/maintainer_desk.py"
     builder = ROOT / "scripts/build_standalone.py"
     if builder.is_file():
         subprocess.run([sys.executable, str(builder)], cwd=ROOT, check=True)
