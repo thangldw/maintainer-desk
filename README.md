@@ -15,7 +15,7 @@ You decide and send everything. Neither skill scores contributors or guesses whe
 | --- | --- |
 | ChatGPT and Codex | [Maintainer Desk in the plugin directory](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904) |
 | Claude | [Claude plugin directory](https://claude.com/plugins): search for `awesome-maintainer-defense`, still listed as Awesome Maintainer Defense |
-| PyPI (auditor only) | [`maintainer-defense-kit`](https://pypi.org/project/maintainer-defense-kit/) |
+| PyPI (auditor only) | [`maintainer-desk`](https://pypi.org/project/maintainer-desk/) |
 | GitHub | [Latest release](https://github.com/thangldw/maintainer-desk/releases/latest) |
 
 ## Use the plugin
