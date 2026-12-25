@@ -265,9 +265,9 @@
       "queue": 3,
       "number": 305,
       "kind": "pull_request",
-      "expected": "possible-duplicate",
+      "expected": "ready-for-review",
       "accept": [
-        "ready-for-review"
+        "possible-duplicate"
       ],
       "title": "Make --quiet hide progress output",
       "body": "Stops printing the progress bar when `--quiet` is set. Fixes #203.",

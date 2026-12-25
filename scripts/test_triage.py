@@ -245,6 +245,13 @@ class SharedFactTests(TriageCase):
                 self.assertEqual(right in found[left], same)
                 self.assertEqual(left in found[right], same)
 
+    def test_word_endings_do_not_hide_a_closed_duplicate(self):
+        closed = [{"number": 2, "title": "Spaces in --config path make tablo ignore the file", "url": "u"}]
+        found = self.report([issue(1, "Config file is ignored when the path contains a space")], closed=closed)
+        self.assertEqual([c["number"] for c in found["items"][0]["duplicate_candidates"]], [2])
+        self.assertEqual({triage.stem(w) for w in ("crash", "crashes", "crashed", "crashing")}, {"crash"})
+        self.assertEqual(triage.stem("lỗi"), "lỗi")
+
     def test_closed_issue_and_candidate_limit(self):
         title = "Login button missing on mobile Safari"
         closed = [{"number": n, "title": title, "url": "u", "stateReason": "COMPLETED"} for n in range(2, 8)]

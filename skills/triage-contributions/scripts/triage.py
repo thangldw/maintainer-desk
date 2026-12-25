@@ -489,12 +489,23 @@ def security_fact(title: str, text: str) -> dict:
 # --- similarity -----------------------------------------------------------
 
 
+def stem(word: str) -> str:
+    """Fold common English endings, so "ignored" matches "ignore" and "spaces" matches "space"."""
+    if len(word) < 5 or not (word.isascii() and word.isalpha()):
+        return word
+    for ending in ("ing", "ed", "es", "s"):
+        if word.endswith(ending) and not word.endswith("ss") and len(word) - len(ending) >= 3:
+            word = word[:-len(ending)]
+            break
+    return word[:-1] if word.endswith("e") else word
+
+
 def tokens(text: str) -> frozenset[str]:
     text = unicodedata.normalize("NFKC", text).casefold()
     found: set[str] = set()
     for run in CJK.findall(text):
         found |= {run[i:i + 2] for i in range(max(1, len(run) - 1))}
-    found |= {word for word in WORD.findall(CJK.sub(" ", text)) if word not in STOPWORDS}
+    found |= {stem(word) for word in WORD.findall(CJK.sub(" ", text)) if word not in STOPWORDS}
     return frozenset(found)
 
 
