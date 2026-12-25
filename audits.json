@@ -30,7 +30,7 @@
     {
       "id": "anti-slop",
       "repository": "peakoss/anti-slop",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-04-15T16:37:26Z", "license_detected": "AGPL-3.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-01T19:55:59Z", "license_detected": "AGPL-3.0"},
       "deployment": "GitHub Action",
       "default_mode": "Enforcement; the documented quick start closes a PR after the failure threshold",
       "automation_impact": "high",
@@ -142,7 +142,7 @@
     {
       "id": "actions-labeler",
       "repository": "actions/labeler",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-13T19:07:56Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-14T23:29:41Z", "license_detected": "MIT"},
       "deployment": "GitHub Action",
       "default_mode": "Adds labels from repository configuration; removes labels only when sync-labels is true",
       "automation_impact": "medium",
@@ -158,7 +158,7 @@
     {
       "id": "actions-stale",
       "repository": "actions/stale",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-13T19:04:52Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-17T21:34:27Z", "license_detected": "MIT"},
       "deployment": "GitHub Action",
       "default_mode": "Marks inactivity and closes after the configured grace period",
       "automation_impact": "high",
@@ -200,7 +200,7 @@
     {
       "id": "issue-metrics",
       "repository": "github-community-projects/issue-metrics",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-12T21:01:52Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T00:18:31Z", "license_detected": "MIT"},
       "deployment": "GitHub Action or containerized tool",
       "default_mode": "Reads repository activity and writes a Markdown report file",
       "automation_impact": "medium",
@@ -216,7 +216,7 @@
     {
       "id": "allstar",
       "repository": "ossf/allstar",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T13:34:32Z", "license_detected": "Apache-2.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-14T13:32:30Z", "license_detected": "Apache-2.0"},
       "deployment": "Self-hosted GitHub Action or service daemon; the OpenSSF-hosted app has been retired",
       "default_mode": "Reports policy violations as issues in the quick start",
       "automation_impact": "high",
@@ -232,7 +232,7 @@
     {
       "id": "safe-settings",
       "repository": "github-community-projects/safe-settings",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T21:22:07Z", "license_detected": "ISC"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T14:07:12Z", "license_detected": "ISC"},
       "deployment": "GitHub App; also scheduled (CRON), GitHub Actions, and CLI full sync",
       "default_mode": "Applies default-branch settings; pull-request changes are evaluated in dry-run",
       "automation_impact": "high",
@@ -248,7 +248,7 @@
     {
       "id": "repository-settings-app",
       "repository": "repository-settings/app",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T19:04:15Z", "license_detected": "ISC"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T05:34:35Z", "license_detected": "ISC"},
       "deployment": "GitHub App",
       "default_mode": "Synchronizes settings from `.github/settings.yml`",
       "automation_impact": "high",
@@ -264,7 +264,7 @@
     {
       "id": "harden-runner",
       "repository": "step-security/harden-runner",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-17T01:20:58Z", "license_detected": "Apache-2.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-18T17:31:30Z", "license_detected": "Apache-2.0"},
       "deployment": "GitHub Action plus StepSecurity service; self-hosted runners require an Enterprise subscription",
       "default_mode": "Audit network activity; file and process events are Enterprise-only, and the global block list applies even in audit mode",
       "automation_impact": "high",
@@ -280,7 +280,7 @@
     {
       "id": "openssf-scorecard",
       "repository": "ossf/scorecard",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T09:11:06Z", "license_detected": "Apache-2.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T08:24:08Z", "license_detected": "Apache-2.0"},
       "deployment": "CLI, GitHub Action, REST API, and read-only MCP server",
       "default_mode": "Read-only heuristic assessment",
       "automation_impact": "low",
@@ -296,7 +296,7 @@
     {
       "id": "zizmor",
       "repository": "zizmorcore/zizmor",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-17T05:59:04Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T05:56:41Z", "license_detected": "MIT"},
       "deployment": "Local CLI, package, or CI check",
       "default_mode": "Static analysis that does not modify files unless --fix is used",
       "automation_impact": "medium",
@@ -309,7 +309,7 @@
     {
       "id": "pinact",
       "repository": "suzuki-shunsuke/pinact",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-15T16:48:34Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T12:14:47Z", "license_detected": "MIT"},
       "deployment": "Local CLI or CI check",
       "default_mode": "Modifies files when pinning; supports a non-modifying verification mode",
       "automation_impact": "medium",
@@ -325,7 +325,7 @@
     {
       "id": "dependency-review-action",
       "repository": "actions/dependency-review-action",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T21:53:39Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T01:41:51Z", "license_detected": "MIT"},
       "deployment": "GitHub Action",
       "default_mode": "Fails when configured vulnerability or license criteria are violated",
       "automation_impact": "medium",
@@ -341,7 +341,7 @@
     {
       "id": "trufflehog",
       "repository": "trufflesecurity/trufflehog",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-16T17:12:31Z", "license_detected": "AGPL-3.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T14:19:24Z", "license_detected": "AGPL-3.0"},
       "deployment": "CLI, container, and CI integrations",
       "default_mode": "Scans and can verify discovered credentials",
       "automation_impact": "medium",
@@ -373,7 +373,7 @@
     {
       "id": "osv-scanner",
       "repository": "google/osv-scanner",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-17T03:06:35Z", "license_detected": "Apache-2.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-23T20:58:07Z", "license_detected": "Apache-2.0"},
       "deployment": "CLI, container, and CI integrations",
       "default_mode": "Read-only vulnerability and license scan",
       "automation_impact": "medium",
@@ -389,7 +389,7 @@
     {
       "id": "gitleaks",
       "repository": "gitleaks/gitleaks",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-10-28T04:14:29Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-09T04:11:55Z", "license_detected": "MIT"},
       "deployment": "CLI, pre-commit hook, and CI integrations",
       "default_mode": "Read-only pattern-based secret detection",
       "automation_impact": "medium",
@@ -405,7 +405,7 @@
     {
       "id": "ai-contribution-policies",
       "repository": "melissawm/open-source-ai-contribution-policies",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-02T20:12:53Z", "license_detected": "CC0-1.0"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-11-22T20:01:05Z", "license_detected": "CC0-1.0"},
       "deployment": "Reference catalog",
       "default_mode": "Documentation only",
       "automation_impact": "low",

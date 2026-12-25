@@ -1,6 +1,6 @@
 # Awesome Maintainer Defense
 
-Offline, read-only auditor for repository governance and GitHub Actions risk, plus a kit of reversible maintainer controls. Python package `maintainer-defense-kit`, latest release [v1.2.0](https://github.com/thangldw/awesome-maintainer-defense/releases/tag/v1.2.0).
+Offline, read-only auditor for repository governance and GitHub Actions risk, plus a kit of reversible maintainer controls. Python package `maintainer-defense-kit`, latest release [v1.3.0](https://github.com/thangldw/awesome-maintainer-defense/releases/tag/v1.3.0).
 
 The auditor reads local files only: no token, no network request, no execution of repository code. It does not check live GitHub settings and does not judge who wrote a contribution. A finding is a review lead, not proof of compromise or bad intent.
 
@@ -18,20 +18,20 @@ Each finding has evidence, a severity and a stable rule ID. Output formats: `--f
 ## Install
 
 ```bash
-pipx install maintainer-defense-kit==1.2.0
+pipx install maintainer-defense-kit==1.3.0
 maintainer-defense audit .
 ```
 
 Or download the standalone script and check its checksum:
 
 ```bash
-curl -fLO https://github.com/thangldw/awesome-maintainer-defense/releases/download/v1.2.0/maintainer-defense-kit.py
-curl -fLO https://github.com/thangldw/awesome-maintainer-defense/releases/download/v1.2.0/maintainer-defense-kit.py.sha256
+curl -fLO https://github.com/thangldw/awesome-maintainer-defense/releases/download/v1.3.0/maintainer-defense-kit.py
+curl -fLO https://github.com/thangldw/awesome-maintainer-defense/releases/download/v1.3.0/maintainer-defense-kit.py.sha256
 shasum -a 256 -c maintainer-defense-kit.py.sha256
 python3 maintainer-defense-kit.py audit .
 ```
 
-A `maintainer-defense-audit` [pre-commit hook](docs/AUDITOR.md#pre-commit-hook), a Homebrew formula (`Formula/`) and an agent skill with Claude Code and Codex plugin manifests (`skills/audit-repository-workflows`) are also available. Channels and recovery: [Distribution](docs/DISTRIBUTION.md).
+A `maintainer-defense-audit` [pre-commit hook](docs/AUDITOR.md#pre-commit-hook), a Homebrew formula (`Formula/`) and an agent skill with Claude Code and Codex plugin manifests (`skills/audit-repository-workflows`) are also available. In Claude Code, install the plugin with `/plugin install awesome-maintainer-defense@anthropic-plugin-directory`; the directory version can trail the latest release. Channels and recovery: [Distribution](docs/DISTRIBUTION.md).
 
 ## What it checks
 

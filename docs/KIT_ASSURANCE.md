@@ -14,7 +14,7 @@ Status: engineering-verified baseline. The kit is not security-certified, and re
 | Three-language deployment structure | English, Vietnamese, and Japanese assets installed by matrix | Profile × language tests | Native security/legal review is not claimed |
 | Reproducible pilot bundle | Pinned source/target commits, artifact digest, raw/effective reports, labels | Pilot schema and provenance verification | Owner-directed dogfood is not independent or representative |
 
-The current [1.2.0 owner-directed pilot](../pilots/2026-11-11-awesome-maintainer-defense/README.md) reproduced a zero-finding self-audit at its pinned release-candidate commit. This verifies artifact and evidence reproducibility only; it adds no independent field-accuracy evidence.
+The current [1.3.0 owner-directed pilot](../pilots/2026-12-25-awesome-maintainer-defense/README.md) reproduced a zero-finding self-audit at its pinned release-candidate commit. This verifies artifact and evidence reproducibility only; it adds no independent field-accuracy evidence.
 
 ## Acceptance gate
 

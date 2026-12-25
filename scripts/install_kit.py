@@ -24,8 +24,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT_VERSION = "1.2.0"
-AUDITOR_VERSION = "1.2.0"
+KIT_VERSION = "1.3.0"
+AUDITOR_VERSION = "1.3.0"
 RULE_HELP_BASE = (
     "https://github.com/thangldw/awesome-maintainer-defense/"
     f"blob/v{AUDITOR_VERSION}/docs/AUDITOR_RULES.md"
