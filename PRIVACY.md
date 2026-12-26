@@ -8,6 +8,8 @@ An audit reads files under the repository path selected by the user, local Git m
 
 The `triage-github-issues-and-prs` skill works differently. At the user's request, it reads issue and pull-request text from GitHub through the user's own `gh` sign-in, and the AI service running the conversation processes that text. It asks first for private repositories, does not export author identity fields, and does not post to GitHub. Names or personal data written inside an issue can still be included. Exports are kept in a temporary directory, which the skill instructs the agent to delete. The bundled triage script itself makes no network request.
 
+The separate Claude directory plugin in `plugins/maintainer-desk` contains instructions only: no script, server, or telemetry. Its two skills ask Claude to read workflow files, or issue and pull-request text through the user's own `gh` sign-in, and Anthropic processes that text as part of the conversation. It asks first for private repositories, writes no export file, and does not post to GitHub.
+
 Output stays in the terminal or in a user-selected local file. Users control its storage, disclosure, and deletion. External package managers, Git hosting, ChatGPT, Codex, and linked catalog services have their own privacy terms.
 
 For privacy questions, use the [support issue tracker](https://github.com/thangldw/maintainer-desk/issues) without including private data.
