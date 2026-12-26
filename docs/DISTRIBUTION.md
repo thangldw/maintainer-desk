@@ -18,7 +18,7 @@ There is no hosted release workflow (removed on 2026-12-18); releases are built 
 
 The OpenAI bundle updates the existing listing [`plugins_6a6edab2886c81918be9c9772e4ca904`](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904). Release automation must not create another listing or modify unrelated plugins. Listing metadata, Security category, support URL, skill content, prompts, scan result, attestations, review approval, and final public version are verified separately in OpenAI Platform.
 
-The Claude listing is `awesome-maintainer-defense` in `anthropic-plugin-directory`, pinned to one commit of this repository. After the tag is published, update that listing to the tagged commit in the developer portal and confirm the directory shows the new version.
+The Claude listing is `maintainer-desk` in `anthropic-plugin-directory`, built from `plugins/maintainer-desk` on `main`. It has its own version, `1.0.1` as of 2026-12-27. Automatic publishing is off: raise `version` in its `plugin.json`, then click Publish in the developer portal once the version passes. Keep shell commands, package-manager names and environment variables out of its text; version 1.0.0 was refused for them. The older listing `awesome-maintainer-defense` can still be installed and serves version 1.1.1.
 
 ## Consumer verification
 
