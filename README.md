@@ -36,7 +36,7 @@ The directory version can trail the latest release. Triage needs the [GitHub CLI
 
 ## Auditor command line
 
-The auditor also runs without an AI agent. It reads local files only: no token, no network request, no execution of repository code. It does not check live GitHub settings. Python package `maintainer-desk` (formerly `maintainer-defense-kit`), version 1.4.2.
+The auditor also runs without an AI agent. It reads local files only: no token, no network request, no execution of repository code. It does not check live GitHub settings. Python package `maintainer-desk` (formerly `maintainer-defense-kit`), version 1.4.3.
 
 ### Quickstart
 
@@ -52,15 +52,15 @@ Each finding has evidence, a severity and a stable rule ID. Output formats: `--f
 ### Install
 
 ```bash
-pipx install maintainer-desk==1.4.2
+pipx install maintainer-desk==1.4.3
 maintainer-defense audit .
 ```
 
 Or download the standalone script and check its checksum:
 
 ```bash
-curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.2/maintainer-defense-kit.py
-curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.2/maintainer-defense-kit.py.sha256
+curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.3/maintainer-defense-kit.py
+curl -fLO https://github.com/thangldw/maintainer-desk/releases/download/v1.4.3/maintainer-defense-kit.py.sha256
 shasum -a 256 -c maintainer-defense-kit.py.sha256
 python3 maintainer-defense-kit.py audit .
 ```

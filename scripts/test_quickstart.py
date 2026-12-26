@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_VERSION = "1.4.2"
+EXPECTED_VERSION = "1.4.3"
 READMES = ("README.md",)
 INSTALL_PAGES = READMES + (
     "docs/GETTING_STARTED.md",
