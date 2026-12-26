@@ -1,0 +1,19 @@
+{
+  "pilot_id": "2026-12-27-maintainer-desk-1.4.3",
+  "disclosure": "repository-and-sanitized-results",
+  "pilot_type": "internal-owner-directed",
+  "reviewer_role": "implementation-agent-under-owner-direction",
+  "run_at": "2026-12-26T15:32:04Z",
+  "auditor_version": "1.4.3",
+  "source_commit": "7f21b8dbb8d041db4508a85868480396148d9ac6",
+  "standalone_sha256": "5997a3f49127d1bffe3eb9224331dbf921656bc73bd1c73e3e6ef961a3957573",
+  "command": "python3 dist/maintainer-defense-kit.py audit . --format json",
+  "target_repository": "thangldw/maintainer-desk",
+  "target_commit": "7f21b8dbb8d041db4508a85868480396148d9ac6",
+  "allow_aggregate_metrics": false,
+  "limitations": [
+    "Owner-directed dogfood performed by the implementation agent under owner direction; not an independent review.",
+    "One self-audit cannot establish real-world precision, recall, usefulness, or representativeness.",
+    "The offline auditor cannot observe GitHub-hosted rulesets, branch protection, organization policy, or other external settings."
+  ]
+}

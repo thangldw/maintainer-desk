@@ -15,7 +15,7 @@ Status: engineering-verified baseline. The kit is not security-certified, and re
 | Triage facts and skill | Deterministic facts, author fields dropped, hidden text removed, read-only commands documented | `make triage-test`; separate evals on 60 fictional items, ten with injected instructions | Evals share an author with the skill; no field accuracy or complete injection resistance is claimed |
 | Reproducible pilot bundle | Pinned source/target commits, artifact digest, raw/effective reports, labels | Pilot schema and provenance verification | Owner-directed dogfood is not independent or representative |
 
-The current [1.4.2 owner-directed pilot](../pilots/2026-12-26-maintainer-desk-1.4.2/README.md) reproduced a zero-finding self-audit at its pinned release-candidate commit. This verifies artifact and evidence reproducibility only; it adds no independent field-accuracy evidence.
+The current [1.4.3 owner-directed pilot](../pilots/2026-12-27-maintainer-desk-1.4.3/README.md) reproduced a zero-finding self-audit at its pinned release-candidate commit. This verifies artifact and evidence reproducibility only; it adds no independent field-accuracy evidence.
 
 ## Acceptance gate
 
