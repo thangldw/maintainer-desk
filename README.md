@@ -14,7 +14,7 @@ You decide and send everything. Neither skill scores contributors or guesses whe
 | Where | Link |
 | --- | --- |
 | ChatGPT and Codex | [Maintainer Desk in the plugin directory](https://chatgpt.com/plugins/plugins_6a6edab2886c81918be9c9772e4ca904) |
-| Claude | [Claude plugin directory](https://claude.com/plugins): search for `awesome-maintainer-defense`, still listed as Awesome Maintainer Defense |
+| Claude | [Maintainer Desk in the plugin directory](https://claude.ai/customize/plugins/id/22f8e229-0f96-4740-9f7a-d94981e0ac30%40anthropic-plugin-directory?via=directory) |
 | PyPI (auditor only) | [`maintainer-desk`](https://pypi.org/project/maintainer-desk/) |
 | GitHub | [Latest release](https://github.com/thangldw/maintainer-desk/releases/latest) |
 
@@ -23,7 +23,7 @@ You decide and send everything. Neither skill scores contributors or guesses whe
 In Claude Code:
 
 ```text
-/plugin install awesome-maintainer-defense@anthropic-plugin-directory
+/plugin install maintainer-desk@anthropic-plugin-directory
 ```
 
 Then ask:
