@@ -12,9 +12,9 @@ Read local files only. Do not run repository code, contact GitHub or change file
 - **A pasted workflow** is enough. Review it straight away and skip the policy check, because you were not given those files.
 - **Nothing yet:** do not end with a request for a repository. Show this example, labeled "Example", then ask the user to paste one workflow file.
 
-> **Example (made up).** A workflow runs on `pull_request_target`, checks out `github.event.pull_request.head.sha`, then runs `npm ci && npm test` with `DEPLOY_TOKEN` set.
+> **Example (made up).** A workflow runs on `pull_request_target`, checks out the pull request's own code, then installs its dependencies and runs its tests in a job that holds a deploy secret.
 >
-> **Critical:** anyone can open a pull request whose `package.json` sends the token away. Safer: run the tests under `pull_request` with `permissions: contents: read` and no secret.
+> **Critical:** anyone can open a pull request whose install step sends the secret away. Safer: run the tests under `pull_request` with `permissions: contents: read` and no secret.
 
 ## Read
 
@@ -27,7 +27,7 @@ Open every file in `.github/workflows`, local actions under `.github/actions`, a
 | Pull-request, issue or comment input used in a job with secrets, OIDC or write access | critical | Keep untrusted input in an unprivileged job; pass on validated data only |
 | A `workflow_run` job that executes an artifact built by pull-request code | critical | Treat the artifact as data, or rebuild from trusted source |
 | `pull_request_target` or another privileged event that checks out pull-request code | high | Run untrusted code under `pull_request`, read-only and without secrets |
-| `${{ github.event... }}` text placed directly inside `run:` | high | Pass it through `env:` and quote the variable |
+| An expression with event text, such as a title or comment, placed directly inside a `run` step | high | Pass it through an environment variable and quote it |
 | `permissions: write-all` | high | `permissions: {}` at the top, then per-job grants |
 | No top-level `permissions` | medium | Same |
 | An action pinned to a tag or branch, not a full commit SHA | medium | Pin the SHA and keep the tag in a comment |

@@ -10,7 +10,7 @@ Open issues and pull requests pile up faster than you can read them. Maintainer 
 
 ## What you need
 
-- For triage: GitHub access that Claude can already use, such as the [GitHub CLI](https://cli.github.com) signed in, or a connected GitHub tool. Without either, paste the items into the chat.
+- For triage: GitHub access that Claude can already use, such as a connected GitHub tool, or GitHub's command-line tool when you are signed in. Without either, paste the items into the chat.
 - For the workflow review: the repository open in Claude. It reads local files only.
 
 ## Limits

@@ -1,7 +1,7 @@
 {
   "name": "maintainer-desk",
   "displayName": "Maintainer Desk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Triage open GitHub issues and pull requests into a short queue with draft replies, and review GitHub Actions workflows for risky settings. Read-only.",
   "author": {
     "name": "Thang Luu",
