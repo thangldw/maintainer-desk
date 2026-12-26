@@ -200,7 +200,7 @@
     {
       "id": "issue-metrics",
       "repository": "github-community-projects/issue-metrics",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T16:40:04Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T22:34:07Z", "license_detected": "MIT"},
       "deployment": "GitHub Action or containerized tool",
       "default_mode": "Reads repository activity and writes a Markdown report file",
       "automation_impact": "medium",
@@ -296,7 +296,7 @@
     {
       "id": "zizmor",
       "repository": "zizmorcore/zizmor",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-24T05:56:41Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-26T05:41:31Z", "license_detected": "MIT"},
       "deployment": "Local CLI, package, or CI check",
       "default_mode": "Static analysis that does not modify files unless --fix is used",
       "automation_impact": "medium",
@@ -309,7 +309,7 @@
     {
       "id": "pinact",
       "repository": "suzuki-shunsuke/pinact",
-      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-25T12:14:47Z", "license_detected": "MIT"},
+      "repo_snapshot": {"archived": false, "pushed_at": "2026-12-26T05:05:38Z", "license_detected": "MIT"},
       "deployment": "Local CLI or CI check",
       "default_mode": "Modifies files when pinning; supports a non-modifying verification mode",
       "automation_impact": "medium",
