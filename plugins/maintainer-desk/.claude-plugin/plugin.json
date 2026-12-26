@@ -1,0 +1,26 @@
+{
+  "name": "maintainer-desk",
+  "displayName": "Maintainer Desk",
+  "version": "1.0.0",
+  "description": "Triage open GitHub issues and pull requests into a short queue with draft replies, and review GitHub Actions workflows for risky settings. Read-only.",
+  "author": {
+    "name": "Thang Luu",
+    "url": "https://github.com/thangldw"
+  },
+  "homepage": "https://github.com/thangldw/maintainer-desk",
+  "repository": "https://github.com/thangldw/maintainer-desk",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://github.com/thangldw/maintainer-desk/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/thangldw/maintainer-desk/blob/main/TERMS.md",
+  "supportUrl": "https://github.com/thangldw/maintainer-desk/blob/main/SUPPORT.md",
+  "documentationUrl": "https://github.com/thangldw/maintainer-desk/blob/main/plugins/maintainer-desk/README.md",
+  "keywords": [
+    "github",
+    "issue-triage",
+    "pull-requests",
+    "github-actions",
+    "security-review",
+    "maintainers"
+  ],
+  "skills": "./skills/"
+}
