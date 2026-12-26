@@ -489,6 +489,50 @@ jobs:
                 rules = {item["rule_id"] for item in module.audit_repository(target)["findings"]}
                 self.assertIn("MD-WF-005", rules)
 
+    def test_privileged_trigger_is_found_in_every_yaml_form(self) -> None:
+        body = """
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: npm test
+        env:
+          TOKEN: ${{ secrets.TOKEN }}
+"""
+        forms = (
+            "on: pull_request_target",
+            "on: pull_request_target # reviewed",
+            "'on': pull_request_target",
+            '"on": [push, "pull_request_target"]',
+            "on: [\n  push,\n  pull_request_target\n]",
+            "on: {pull_request_target: {types: [opened, synchronize]}}",
+            "on:\n  - push\n  - pull_request_target",
+            "on:\n- pull_request_target",
+            "on: # events\n  pull_request_target:",
+            "on:\n    pull_request_target:\n        types: [opened]",
+        )
+        for form in forms:
+            with self.subTest(form=form):
+                report = self.audit_files({".github/workflows/test.yml": f"name: t\n{form}{body}"})
+                rules = {item["rule_id"] for item in report["findings"]}
+                self.assertLessEqual({"MD-WF-004", "MD-WF-005"}, rules)
+
+        safe_forms = (
+            "on: pull_request",
+            "on: [push, pull_request]  # not pull_request_target",
+            "on:\n  pull_request:\n    branches: [pull_request_target]",
+            "on: {push: {branches: [pull_request_target]}}",
+        )
+        for form in safe_forms:
+            with self.subTest(form=form):
+                report = self.audit_files({".github/workflows/test.yml": f"name: t\n{form}{body}"})
+                rules = {item["rule_id"] for item in report["findings"]}
+                self.assertFalse({"MD-WF-004", "MD-WF-005"} & rules)
+
     def test_untrusted_job_does_not_borrow_unrelated_job_authority(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)

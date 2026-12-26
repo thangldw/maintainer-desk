@@ -1,6 +1,6 @@
 {
   "name": "awesome-maintainer-defense",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "Triage open issues and pull requests with evidence and draft replies, and audit repository governance and GitHub Actions risk. Never posts to GitHub or edits your repository.",
   "author": {
     "name": "Thang Luu",
@@ -33,9 +33,9 @@
     "privacyPolicyURL": "https://github.com/thangldw/maintainer-desk/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/thangldw/maintainer-desk/blob/main/TERMS.md",
     "defaultPrompt": [
-      "Triage the open issues and pull requests in this repository.",
-      "Find duplicate or incomplete issues and draft replies.",
-      "Audit this repository's GitHub Actions trust boundaries."
+      "Show me a security review of a sample GitHub Actions workflow.",
+      "Is my GitHub Actions workflow safe? I'll paste it.",
+      "Sort my open issues and draft replies. I'll paste them or name a public repository."
     ],
     "logo": "./assets/plugin-icon.png",
     "composerIcon": "./assets/plugin-icon.png"

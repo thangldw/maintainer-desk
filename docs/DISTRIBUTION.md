@@ -1,16 +1,16 @@
 # Distribution
 
-Version `1.4.2` is distributed through one source repository, one PyPI project and its former name, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
+Version `1.4.3` is distributed through one source repository, one PyPI project and its former name, GitHub release artifacts, the existing ChatGPT/Codex plugin listing, and the Claude plugin directory listing. A channel is verified only after its public artifact is fetched and checked.
 
 ## Release artifacts
 
 - `maintainer-defense-kit.py` and its SHA-256 file.
 - Compatibility standalone `maintainer-defense.py` and its SHA-256 file.
 - Python wheel and source distribution for `maintainer-desk`, and for `maintainer-defense-kit`, the former name, which only installs `maintainer-desk`.
-- Deterministic `awesome-maintainer-defense-openai-skills-v1.4.2.zip`.
+- Deterministic `awesome-maintainer-defense-openai-skills-v1.4.3.zip`.
 - `SHA256SUMS.txt` covering every public release asset.
 
-The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.4.2` before tagging.
+The tag, package metadata, CLI version, plugin manifests, formula URL/checksum, artifact names, and release title must all resolve to `1.4.3` before tagging.
 
 ## Publication controls
 
@@ -22,7 +22,7 @@ The Claude listing is `awesome-maintainer-defense` in `anthropic-plugin-director
 
 ## Consumer verification
 
-Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-desk==1.4.2` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.4.2` and both expected skills (audit and triage) before treating publication as complete.
+Download `SHA256SUMS.txt` and verify the required artifact before execution. For PyPI, pin `maintainer-desk==1.4.3` in an isolated environment and confirm `maintainer-defense --version`. For the plugin, confirm the public directory displays `1.4.3` and both expected skills (audit and triage) before treating publication as complete.
 
 ## Recovery
 

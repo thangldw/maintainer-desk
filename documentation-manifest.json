@@ -40,6 +40,7 @@
     "pilots/2026-12-26-awesome-maintainer-defense/README.md",
     "pilots/2026-12-26-maintainer-desk-1.4.2/README.md",
     "pilots/2026-12-26-maintainer-desk/README.md",
+    "pilots/2026-12-27-maintainer-desk-1.4.3/README.md",
     "pilots/README.md",
     "plugins/maintainer-desk/README.md",
     "plugins/maintainer-desk/skills/audit-workflows/SKILL.md",
@@ -54,6 +55,7 @@
     "responses/reproduction-needed.md",
     "skills/audit-repository-workflows/SKILL.md",
     "skills/audit-repository-workflows/references/commands.md",
+    "skills/audit-repository-workflows/references/example.md",
     "skills/triage-github-issues-and-prs/SKILL.md",
     "skills/triage-github-issues-and-prs/references/commands.md",
     "skills/triage-github-issues-and-prs/references/replies.md"

@@ -1,4 +1,4 @@
 interface:
   display_name: "Triage GitHub Issues and PRs"
   short_description: "Sort open issues and PRs into a clear queue"
-  default_prompt: "Use $triage-github-issues-and-prs to triage the open issues and pull requests in this repository."
+  default_prompt: "Use $triage-github-issues-and-prs to sort issues I paste or the open issues in a public repository."

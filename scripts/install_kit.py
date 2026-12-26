@@ -24,8 +24,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-KIT_VERSION = "1.4.2"
-AUDITOR_VERSION = "1.4.2"
+KIT_VERSION = "1.4.3"
+AUDITOR_VERSION = "1.4.3"
 RULE_HELP_BASE = (
     "https://github.com/thangldw/maintainer-desk/"
     f"blob/v{AUDITOR_VERSION}/docs/AUDITOR_RULES.md"
@@ -782,21 +782,57 @@ def inline_yaml_values(value: str) -> frozenset[str]:
     )
 
 
+def flow_mapping_keys(value: str) -> frozenset[str]:
+    """Return the outer keys of a one-level-deep read of a YAML flow mapping."""
+    keys: set[str] = set()
+    depth = 0
+    token = ""
+    for character in value:
+        if character in "{[":
+            depth += 1
+            token = ""
+        elif character in "}]":
+            if depth == 1 and token.strip():
+                keys.add(token.strip().strip("\"'"))
+            depth -= 1
+            token = ""
+        elif depth == 1 and character == ":":
+            keys.add(token.strip().strip("\"'"))
+            token = ""
+        elif depth == 1 and character == ",":
+            token = ""
+        else:
+            token += character
+    return frozenset(key for key in keys if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", key))
+
+
 def workflow_triggers(lines: list[str]) -> frozenset[str]:
     for index, line in enumerate(lines):
-        match = re.match(r"^on\s*:\s*(.*?)\s*$", line)
+        match = re.match(r"^(?:on|\"on\"|'on')\s*:(?:\s+(.*))?$", line)
         if not match:
             continue
-        value = match.group(1)
+        block: list[str] = []
+        for candidate in lines[index + 1 :]:
+            if candidate.strip() and not re.match(r"^(?:\s|#|-\s|[\]}])", candidate):
+                break
+            content = re.sub(r"(?:^|\s)#.*$", "", candidate).rstrip()
+            if content.strip():
+                block.append(content)
+        value = re.sub(r"(?:^|\s)#.*$", "", match.group(1) or "").strip()
+        if value.startswith("["):
+            return inline_yaml_values(" ".join([value, *(item.strip() for item in block)]))
+        if value.startswith("{"):
+            return flow_mapping_keys(" ".join([value, *(item.strip() for item in block)]))
         if value:
             return inline_yaml_values(value)
+        if not block:
+            return frozenset()
+        indentation = len(block[0]) - len(block[0].lstrip())
         triggers: set[str] = set()
-        for candidate in lines[index + 1 :]:
-            stripped = candidate.lstrip()
-            indentation = len(candidate) - len(stripped)
-            if stripped and not stripped.startswith("#") and indentation == 0:
-                break
-            event = re.match(r"^  ([A-Za-z_][A-Za-z0-9_-]*)\s*:", candidate)
+        for candidate in block:
+            if len(candidate) - len(candidate.lstrip()) != indentation:
+                continue
+            event = re.match(r"^(?:-\s+)?[\"']?([A-Za-z_][A-Za-z0-9_-]*)[\"']?\s*(?::.*)?$", candidate.strip())
             if event:
                 triggers.add(event.group(1))
         return frozenset(triggers)
@@ -1103,7 +1139,8 @@ def workflow_findings(target: Path, path: Path) -> list[dict]:
                 )
             )
 
-    privileged = [event for event in PRIVILEGED_EVENTS if re.search(rf"(?m)^\s{{0,2}}{event}\s*:", text)]
+    triggers = workflow_triggers(lines)
+    privileged = [event for event in PRIVILEGED_EVENTS if event in triggers]
     checkout_indexes = [
         index for index, line in enumerate(lines)
         if re.search(r"uses:\s*[\"']?actions/checkout@", line)

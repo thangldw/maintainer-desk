@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-EXPECTED_VERSION = "1.4.2"
+EXPECTED_VERSION = "1.4.3"
 BUNDLE = DIST / f"awesome-maintainer-defense-openai-skills-v{EXPECTED_VERSION}.zip"
 BUILDER = ROOT / "scripts/build_plugin_bundle.py"
 
@@ -51,6 +51,7 @@ class PluginBundleTests(unittest.TestCase):
                 "skills/audit-repository-workflows/SKILL.md",
                 "skills/audit-repository-workflows/agents/openai.yaml",
                 "skills/audit-repository-workflows/references/commands.md",
+                "skills/audit-repository-workflows/references/example.md",
                 "skills/audit-repository-workflows/scripts/run_auditor.py",
                 "skills/audit-repository-workflows/scripts/maintainer-defense.py",
                 "skills/triage-github-issues-and-prs/SKILL.md",
