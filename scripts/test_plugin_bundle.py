@@ -51,6 +51,7 @@ class PluginBundleTests(unittest.TestCase):
                 "skills/audit-repository-workflows/SKILL.md",
                 "skills/audit-repository-workflows/agents/openai.yaml",
                 "skills/audit-repository-workflows/references/commands.md",
+                "skills/audit-repository-workflows/references/example.md",
                 "skills/audit-repository-workflows/scripts/run_auditor.py",
                 "skills/audit-repository-workflows/scripts/maintainer-defense.py",
                 "skills/triage-github-issues-and-prs/SKILL.md",

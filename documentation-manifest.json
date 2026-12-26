@@ -54,6 +54,7 @@
     "responses/reproduction-needed.md",
     "skills/audit-repository-workflows/SKILL.md",
     "skills/audit-repository-workflows/references/commands.md",
+    "skills/audit-repository-workflows/references/example.md",
     "skills/triage-github-issues-and-prs/SKILL.md",
     "skills/triage-github-issues-and-prs/references/commands.md",
     "skills/triage-github-issues-and-prs/references/replies.md"

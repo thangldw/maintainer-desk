@@ -1,11 +1,20 @@
 ---
 name: audit-repository-workflows
-description: Use when reviewing a local repository for governance gaps, GitHub Actions trust-boundary risks, unsafe moderation, or a requested remediation patch.
+description: Use when checking whether a GitHub Actions workflow is safe, including one pasted in the chat, when reviewing a local repository for governance gaps, workflow security risks, unsafe moderation, or a requested remediation patch, or when someone wants to see a sample review.
 ---
 
 # Audit repository workflows
 
 Use the bundled auditor for deterministic local evidence. A finding is a review lead, not proof of exploitability, compromise, authorship, intent, or contributor quality.
+
+## Start with what the user has
+
+- **A repository is in the workspace:** follow Operation below.
+- **A pasted or attached workflow:** save it unchanged as `.github/workflows/pasted.yml` in a new empty temporary directory, audit that directory, then delete it. Report only findings located in the workflow. The others (`SECURITY.md`, `CODEOWNERS`, issue forms) describe files you were not given, so leave them out.
+- **Nothing yet, or the user wants to see how it works:** do not audit an empty folder and do not end with a request for a repository. Review the workflow in [references/example.md](references/example.md) in the same way, label it "Example", and keep it short. Then ask the user to paste one workflow file.
+- **Python 3.10 or newer is not available:** read the workflow yourself, check the trigger, checked-out revision, secrets, permissions, unpinned actions and event text inside `run`, and say that the auditor did not run.
+
+Also read the workflow yourself after the auditor. If you see a risk it did not report, include it and mark it as your own reading.
 
 ## Scope
 
